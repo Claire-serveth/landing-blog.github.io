@@ -82,18 +82,22 @@
 /* Whole card is one click target: the title link stretches over the card */
 .post-featured,
 .post-card,
-.handbook-card { position: relative; }
+.handbook-card,
+.frontline-card { position: relative; }
 .post-title a::after,
-.handbook-card h3 a::after {
+.handbook-card h3 a::after,
+.frontline-card h3 a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
 .post-featured .post-title a::after { border-radius: 1.5rem; }
 .post-card .post-title a::after { border-radius: 1.25rem; }
-.handbook-card h3 a::after { border-radius: 0.5rem; }
+.handbook-card h3 a::after,
+.frontline-card h3 a::after { border-radius: 0.5rem; }
 .post-title a:focus-visible::after,
-.handbook-card h3 a:focus-visible::after { outline: 2px solid var(--primary-text); outline-offset: 3px; }
+.handbook-card h3 a:focus-visible::after,
+.frontline-card h3 a:focus-visible::after { outline: 2px solid var(--primary-text); outline-offset: 3px; }
 
 .post-cover {
 	display: grid;
@@ -158,6 +162,7 @@
 
 /* Single post */
 .article-header { max-width: 46rem; }
+.article-header .hero-title { font-size: clamp(2rem, 4.5vw, 3rem); }
 .article-header .post-meta { color: var(--hero-muted); margin-bottom: 1.25rem; }
 .article-header .post-meta .post-category { color: var(--highlight); }
 .back-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; font-size: 0.875rem; font-weight: 600; color: var(--hero-muted); }
@@ -533,6 +538,7 @@
 	background: transparent;
 	color: var(--muted-foreground);
 }
+.frontline-card:has(h3 a):hover { border-color: color-mix(in oklch, var(--primary) 50%, var(--border)); }
 .frontline-card h3 {
 	font-size: 1.1rem;
 	font-weight: 600;
