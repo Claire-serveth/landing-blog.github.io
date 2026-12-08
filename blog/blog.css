@@ -501,6 +501,7 @@
 .handbook-shelf--preview .handbook-card:nth-child(n+5) { display: none; }
 
 /* Frontline playbooks: not a sequence, so no numbering */
+.post-grid + .frontline-list { margin-top: 1.5rem; }
 .frontline-list {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -577,6 +578,7 @@
 
 @media (min-width: 1024px) {
 	.post-grid { grid-template-columns: repeat(3, 1fr); }
+	.post-grid.post-grid--two { grid-template-columns: repeat(2, 1fr); }
 	.handbook-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -585,4 +587,26 @@
 	.post-card { transition: none; }
 	.post-featured:hover,
 	.post-card:hover { transform: none; }
+}
+
+/* Side-by-side cards (image left, title right) */
+.post-card--row { flex-direction: row; }
+.post-card--row .post-cover { position: relative; flex: 0 0 36%; aspect-ratio: auto; min-height: 11rem; }
+.post-card--row .cover-photo { position: absolute; inset: 0; }
+.post-card--row .post-card-body { justify-content: center; align-items: flex-start; padding: 1.5rem 1.75rem; }
+.post-card--row .post-title { font-size: 1.35rem; }
+.post-card--row .read-more { margin-top: 0.25rem; padding-top: 0; }
+.post-grid.post-grid--rows { grid-template-columns: 1fr; }
+
+/* Compact cards: image and title only */
+.post-card--compact .post-card-body { padding: 1.1rem 1.25rem 1.25rem; }
+.post-card--compact .post-title { font-size: 1.1rem; }
+
+@media (min-width: 1024px) {
+	.post-grid.post-grid--rows { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 639px) {
+	.post-card--row { flex-direction: column; }
+	.post-card--row .post-cover { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+	.post-card--row .post-card-body { padding: 1.25rem; }
 }
