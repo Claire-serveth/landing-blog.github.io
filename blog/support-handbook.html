@@ -3,11 +3,11 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="Six practical Web3 support handbook chapters covering transaction hashes, gas fees, token approvals, failed transactions, explorers, and wallet connections." />
+		<meta name="description" content="Six practical Web3 support guides covering wallet connections, token approvals, gas fees, transaction hashes, blockchain explorers, and failed transactions." />
 		<meta name="author" content="Serv.eth" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="The Web3 Support Handbook — Serv.eth" />
-		<meta property="og:description" content="Six practical Web3 support handbook chapters covering transaction hashes, gas fees, token approvals, failed transactions, explorers, and wallet connections." />
+		<meta property="og:description" content="Six practical Web3 support guides covering wallet connections, token approvals, gas fees, transaction hashes, blockchain explorers, and failed transactions." />
 		<meta name="twitter:card" content="summary" />
 
 		<link rel="icon" href="../img/favicon.png" type="image/png">
@@ -22,7 +22,8 @@
 				<a href="../" aria-label="Serv.eth home">
 					<img class="nav-logo" src="../img/logo.svg" alt="Serv.eth" />
 				</a>
-				<div class="nav-links">
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+				<div class="nav-links" id="primary-menu">
 					<a class="nav-link" href="../#service">Our service</a>
 					<a class="nav-link" href="../#about">About us</a>
 					<a class="nav-link" href="../#testimonials">Testimonials</a>
@@ -41,21 +42,21 @@
 				</a>
 				<p class="eyebrow">Support fundamentals</p>
 				<h1 class="hero-title">The Web3 Support <strong>Handbook</strong></h1>
-				<p class="hero-sub">Six reference chapters for the wallet and transaction questions support teams meet every day.</p>
+				<p class="hero-sub">Six reference guides for the wallet and transaction questions support teams meet every day.</p>
 			</div>
 		</header>
 
 		<main class="blog-main">
-			<section class="related" aria-labelledby="chapters-title">
-				<h2 id="chapters-title" class="section-title">All six chapters</h2>
-				<p class="section-intro">Browse the handbook by topic, from the first transaction lookup to common wallet connection issues.</p>
+			<section class="related" aria-labelledby="guides-title">
+				<h2 id="guides-title" class="section-title">All six guides</h2>
+				<p class="section-intro">Browse the handbook by topic, from connecting a wallet to troubleshooting a failed transaction.</p>
 				<div class="handbook-shelf">
-					<article class="handbook-card"><p class="chapter-number">Chapter 01</p><h3>Reading a Transaction Hash</h3><p class="card-excerpt">What a transaction hash identifies, where to find it, and how to use it in a block explorer.</p><p class="card-meta">Transaction basics · On-chain activity</p></article>
-					<article class="handbook-card"><p class="chapter-number">Chapter 02</p><h3>Understanding Gas Fees</h3><p class="card-excerpt">How gas estimates work, why fees change, and what users see before confirming.</p><p class="card-meta">Network costs · Transaction timing</p></article>
-					<article class="handbook-card"><p class="chapter-number">Chapter 03</p><h3>How Token Approvals Work</h3><p class="card-excerpt">What an approval allows, how users review it, and why permissions should be understood.</p><p class="card-meta">Token permissions · Wallet safety</p></article>
-					<article class="handbook-card"><p class="chapter-number">Chapter 04</p><h3>Why a Transaction Fails</h3><p class="card-excerpt">Common reasons an operation reverts and the details that help support investigate.</p><p class="card-meta">Troubleshooting · Transaction states</p></article>
-					<article class="handbook-card"><p class="chapter-number">Chapter 05</p><h3>Blockchain Explorers Explained</h3><p class="card-excerpt">How to check transaction status, confirmations, and public on-chain activity.</p><p class="card-meta">Research tools · Public records</p></article>
-					<article class="handbook-card"><p class="chapter-number">Chapter 06</p><h3>Understanding Wallet Connections</h3><p class="card-excerpt">How wallet connection prompts work and what to check when a connection fails.</p><p class="card-meta">Wallet basics · Connection support</p></article>
+					<article class="handbook-card"><h3>Understanding Wallet Connections</h3><p class="card-excerpt">How wallet connection prompts work and what to check when a connection fails.</p><p class="card-meta">Wallet basics · Connection support</p></article>
+					<article class="handbook-card"><h3>How Token Approvals Work</h3><p class="card-excerpt">What an approval allows, how users review it, and why permissions should be understood.</p><p class="card-meta">Token permissions · Wallet safety</p></article>
+					<article class="handbook-card"><h3>Understanding Gas Fees</h3><p class="card-excerpt">How gas estimates work, why fees change, and what users see before confirming.</p><p class="card-meta">Network costs · Transaction timing</p></article>
+					<article class="handbook-card"><h3>Reading a Transaction Hash</h3><p class="card-excerpt">What a transaction hash identifies, where to find it, and how to use it in a block explorer.</p><p class="card-meta">Transaction basics · On-chain activity</p></article>
+					<article class="handbook-card"><h3>Blockchain Explorers Explained</h3><p class="card-excerpt">How to check transaction status, confirmations, and public on-chain activity.</p><p class="card-meta">Research tools · Public records</p></article>
+					<article class="handbook-card"><h3>Why a Transaction Fails</h3><p class="card-excerpt">Common reasons an operation reverts and the details that help support investigate.</p><p class="card-meta">Troubleshooting · Transaction states</p></article>
 				</div>
 			</section>
 		</main>
@@ -64,5 +65,20 @@
 			<img src="../img/logo.svg" alt="Serv.eth" />
 			<p>Ethereum support, around the clock.</p>
 		</footer>
+
+		<script>
+			(() => {
+				const nav = document.querySelector('.nav');
+				const toggle = nav.querySelector('.nav-toggle');
+				const setOpen = (open) => {
+					nav.classList.toggle('is-open', open);
+					toggle.setAttribute('aria-expanded', String(open));
+					toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				};
+				toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+				nav.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+				document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+			})();
+		</script>
 	</body>
 </html>
