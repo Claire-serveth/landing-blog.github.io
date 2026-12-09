@@ -612,3 +612,23 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 	.post-card--row .post-cover { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
 	.post-card--row .post-card-body { padding: 1.25rem; }
 }
+
+/* Handbook cards with a cover image */
+.handbook-card--image { min-height: 0; gap: 0; padding: 0; overflow: hidden; }
+.handbook-card--image .post-cover { position: relative; aspect-ratio: 16 / 10; border-radius: 0; }
+.handbook-card--image .card-topic {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.75rem;
+	padding: 0.3rem 0.7rem;
+	border-radius: 999px;
+	background: color-mix(in oklch, var(--footer) 72%, transparent);
+	backdrop-filter: blur(6px);
+	color: var(--hero-foreground);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.handbook-card-body { display: flex; flex: 1; flex-direction: column; gap: 0.6rem; padding: 1.25rem; }
+.handbook-card--image h3 { min-height: 2.7em; margin-top: 0; }
