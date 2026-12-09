@@ -76,15 +76,15 @@
 						<h2 id="handbook-title" class="section-title">The Web3 Support Handbook</h2>
 						<p class="section-intro">A reference guide to the wallet and transaction questions support teams meet every day.</p>
 					</div>
-					<a class="collection-link" href="support-handbook.html">View all 6 guides <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+					<button class="collection-link" type="button" data-handbook-expand aria-expanded="false"><span>View all 6 guides</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
 				</div>
 				<div class="handbook-shelf handbook-shelf--preview" aria-label="Web3 Support Handbook guides">
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-wallet-connections.svg" alt="" loading="lazy" /><span class="card-topic">Wallet basics</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">Understanding Wallet Connections</a></h3><p class="card-excerpt">How wallet connection prompts work and what to check when a connection fails.</p></div></article>
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-token-approvals.svg" alt="" loading="lazy" /><span class="card-topic">Token permissions</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">How Token Approvals Work</a></h3><p class="card-excerpt">What an approval allows, how users review it, and why permissions should be understood.</p></div></article>
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-gas-fees.svg" alt="" loading="lazy" /><span class="card-topic">Network costs</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">Understanding Gas Fees</a></h3><p class="card-excerpt">How gas estimates work, why fees change, and what users see before confirming.</p></div></article>
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-transaction-hash.svg" alt="" loading="lazy" /><span class="card-topic">Transaction basics</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">Reading a Transaction Hash</a></h3><p class="card-excerpt">What a transaction hash identifies, where to find it, and how to use it in a block explorer.</p></div></article>
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-block-explorers.svg" alt="" loading="lazy" /><span class="card-topic">Research tools</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">Blockchain Explorers Explained</a></h3><p class="card-excerpt">How to check transaction status, confirmations, and public on-chain activity.</p></div></article>
-					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-failed-transactions.svg" alt="" loading="lazy" /><span class="card-topic">Troubleshooting</span></div><div class="handbook-card-body"><h3><a href="support-handbook.html">Why a Transaction Fails</a></h3><p class="card-excerpt">Common reasons an operation reverts and the details that help support investigate.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-wallet-connections.svg" alt="" loading="lazy" /><span class="card-topic">Wallet basics</span></div><div class="handbook-card-body"><h3>Understanding Wallet Connections</h3><p class="card-excerpt">How wallet connection prompts work and what to check when a connection fails.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-token-approvals.svg" alt="" loading="lazy" /><span class="card-topic">Token permissions</span></div><div class="handbook-card-body"><h3>How Token Approvals Work</h3><p class="card-excerpt">What an approval allows, how users review it, and why permissions should be understood.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-gas-fees.svg" alt="" loading="lazy" /><span class="card-topic">Network costs</span></div><div class="handbook-card-body"><h3>Understanding Gas Fees</h3><p class="card-excerpt">How gas estimates work, why fees change, and what users see before confirming.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-transaction-hash.svg" alt="" loading="lazy" /><span class="card-topic">Transaction basics</span></div><div class="handbook-card-body"><h3>Reading a Transaction Hash</h3><p class="card-excerpt">What a transaction hash identifies, where to find it, and how to use it in a block explorer.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-block-explorers.svg" alt="" loading="lazy" /><span class="card-topic">Research tools</span></div><div class="handbook-card-body"><h3>Blockchain Explorers Explained</h3><p class="card-excerpt">How to check transaction status, confirmations, and public on-chain activity.</p></div></article>
+					<article class="handbook-card handbook-card--image" data-category="handbook"><div class="post-cover" aria-hidden="true"><img class="cover-photo" src="../img/blog/handbook-failed-transactions.svg" alt="" loading="lazy" /><span class="card-topic">Troubleshooting</span></div><div class="handbook-card-body"><h3>Why a Transaction Fails</h3><p class="card-excerpt">Common reasons an operation reverts and the details that help support investigate.</p></div></article>
 				</div>
 			</section>
 
@@ -182,7 +182,17 @@
 			const blogCards = [...document.querySelectorAll('[data-category]')];
 			const blogGroups = [...document.querySelectorAll('[data-filter-group]')];
 			const handbookShelf = document.querySelector('.handbook-shelf--preview');
-			const handbookLink = document.querySelector('.collection-link[href="support-handbook.html"]');
+			const handbookBtn = document.querySelector('[data-handbook-expand]');
+			let handbookOpen = false;
+			function syncHandbook() {
+				if (!handbookShelf || !handbookBtn) return;
+				const filtered = currentCategory === 'handbook';
+				handbookShelf.classList.toggle('is-expanded', filtered || handbookOpen);
+				handbookBtn.hidden = filtered;
+				handbookBtn.setAttribute('aria-expanded', String(handbookOpen));
+				handbookBtn.querySelector('span').textContent = handbookOpen ? 'Show fewer' : 'View all 6 guides';
+			}
+			if (handbookBtn) handbookBtn.addEventListener('click', () => { handbookOpen = !handbookOpen; syncHandbook(); });
 			const expandGrid = document.querySelector('[data-collapsible]');
 			const expandBtn = document.querySelector('[data-expand]');
 			let expanded = false;
@@ -202,8 +212,7 @@
 				currentCategory = category;
 				syncCollapse();
 				// Handbook filter: show all six guides; the "All" view keeps the four-card preview
-				if (handbookShelf) handbookShelf.classList.toggle('is-expanded', category === 'handbook');
-				if (handbookLink) handbookLink.hidden = category === 'handbook';
+				syncHandbook();
 				blogFilters.forEach((filter) => {
 					const active = filter.dataset.blogFilter === category;
 					filter.classList.toggle('is-active', active);

@@ -643,3 +643,8 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 @media (min-width: 1024px) {
 	.handbook-shelf--preview.is-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
+
+/* On phones all six handbook cards already swipe sideways, so the expand button is not needed */
+@media (max-width: 767px) {
+	button.collection-link[data-handbook-expand] { display: none; }
+}
