@@ -637,3 +637,9 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 @media (min-width: 1024px) {
 	.handbook-shelf.handbook-shelf--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
+
+/* Handbook filter active: show all six guides in an even 3 x 2 grid */
+.handbook-shelf--preview.is-expanded .handbook-card:nth-child(n+5) { display: flex; }
+@media (min-width: 1024px) {
+	.handbook-shelf--preview.is-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}

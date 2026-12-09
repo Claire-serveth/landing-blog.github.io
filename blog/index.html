@@ -181,6 +181,8 @@
 			const blogFilters = [...document.querySelectorAll('[data-blog-filter]')];
 			const blogCards = [...document.querySelectorAll('[data-category]')];
 			const blogGroups = [...document.querySelectorAll('[data-filter-group]')];
+			const handbookShelf = document.querySelector('.handbook-shelf--preview');
+			const handbookLink = document.querySelector('.collection-link[href="support-handbook.html"]');
 			const expandGrid = document.querySelector('[data-collapsible]');
 			const expandBtn = document.querySelector('[data-expand]');
 			let expanded = false;
@@ -199,6 +201,9 @@
 			function applyBlogFilter(category, updateUrl = false) {
 				currentCategory = category;
 				syncCollapse();
+				// Handbook filter: show all six guides; the "All" view keeps the four-card preview
+				if (handbookShelf) handbookShelf.classList.toggle('is-expanded', category === 'handbook');
+				if (handbookLink) handbookLink.hidden = category === 'handbook';
 				blogFilters.forEach((filter) => {
 					const active = filter.dataset.blogFilter === category;
 					filter.classList.toggle('is-active', active);
