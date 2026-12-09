@@ -632,3 +632,8 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 }
 .handbook-card-body { display: flex; flex: 1; flex-direction: column; gap: 0.6rem; padding: 1.25rem; }
 .handbook-card--image h3 { min-height: 2.7em; margin-top: 0; }
+
+/* Handbook page: six cards fit evenly in three columns */
+@media (min-width: 1024px) {
+	.handbook-shelf.handbook-shelf--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
