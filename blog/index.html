@@ -210,6 +210,8 @@
 			const validCategories = new Set(blogFilters.map((filter) => filter.dataset.blogFilter));
 			function applyBlogFilter(category, updateUrl = false) {
 				currentCategory = category;
+				const activeChip = blogFilters.find((filter) => filter.dataset.blogFilter === category);
+				if (activeChip && activeChip.scrollIntoView) activeChip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: updateUrl ? 'smooth' : 'auto' });
 				syncCollapse();
 				// Handbook filter: show all six guides; the "All" view keeps the four-card preview
 				syncHandbook();

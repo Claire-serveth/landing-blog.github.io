@@ -648,3 +648,20 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 @media (max-width: 767px) {
 	button.collection-link[data-handbook-expand] { display: none; }
 }
+
+/* Filters on phones: one swipeable row instead of wrapping onto two lines */
+@media (max-width: 767px) {
+	.blog-filters {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin-inline: -1.25rem;
+		padding: 0 1.25rem 0.25rem;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent);
+		mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent);
+	}
+	.blog-filters::-webkit-scrollbar { display: none; }
+	.blog-tag { flex: none; min-height: 44px; scroll-snap-align: start; }
+}
