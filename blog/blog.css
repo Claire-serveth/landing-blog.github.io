@@ -591,8 +591,9 @@
 
 /* Side-by-side cards (image left, title right) */
 .post-card--row { flex-direction: row; }
-.post-card--row .post-cover { position: relative; flex: 0 0 44%; aspect-ratio: 16 / 10; min-height: 0; }
-.post-card--row .cover-photo { position: absolute; inset: 0; }
+.post-card--row .post-cover { position: relative; flex: 0 0 44%; aspect-ratio: 1200 / 630; min-height: 0; }
+/* Show the whole cover image (no cropping); any spare space shows the gradient */
+.post-card--row .cover-photo { position: absolute; inset: 0; object-fit: contain; }
 .post-card--row .post-card-body { justify-content: center; align-items: flex-start; padding: 1.25rem 1.5rem; }
 .post-card--row .post-title { font-size: 1.2rem; }
 .post-card--row .read-more { margin-top: 0.25rem; padding-top: 0; }
@@ -609,7 +610,7 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 }
 @media (max-width: 639px) {
 	.post-card--row { flex-direction: column; }
-	.post-card--row .post-cover { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+	.post-card--row .post-cover { flex: none; aspect-ratio: 1200 / 630; min-height: 0; }
 	.post-card--row .post-card-body { padding: 1.25rem; }
 }
 
