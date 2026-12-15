@@ -162,7 +162,6 @@
 
 /* Single post */
 .article-header { max-width: 46rem; }
-.article-header .hero-title { font-size: clamp(2rem, 4.5vw, 3rem); }
 .article-header .post-meta { color: var(--hero-muted); margin-bottom: 1.25rem; }
 .article-header .post-meta .post-category { color: var(--highlight); }
 .back-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; font-size: 0.875rem; font-weight: 600; color: var(--hero-muted); }
@@ -210,8 +209,9 @@
 	border-left: 3px solid var(--accent);
 	border-radius: 0 1rem 1rem 0;
 	background: var(--surface);
-	font-size: 1.2rem;
+	font-size: 1.125rem;
 	font-style: italic;
+	line-height: 1.65;
 	color: var(--strong);
 }
 .article code { padding: 0.15rem 0.4rem; border-radius: 0.35rem; background: color-mix(in oklch, var(--border) 60%, transparent); font-size: 0.9em; }
@@ -234,7 +234,7 @@
 	background: linear-gradient(135deg, oklch(0.25 0.09 250), oklch(0.34 0.16 305));
 	color: var(--hero-foreground);
 }
-.article-cta h2 { font-size: 1.5rem; font-weight: 600; }
+.article-cta h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
 .article-cta p { margin: 0.75rem 0 1.5rem; color: var(--hero-muted); line-height: 1.7; }
 
 .related { margin: 0 auto; max-width: 72rem; padding: 0 1.25rem 6rem; }
@@ -591,11 +591,8 @@
 
 /* Side-by-side cards (image left, title right) */
 .post-card--row { flex-direction: row; }
-.post-card--row .post-cover { position: relative; flex: 0 0 50%; aspect-ratio: 11 / 10; min-height: 0; }
+.post-card--row .post-cover { position: relative; flex: 0 0 44%; aspect-ratio: 16 / 10; min-height: 0; }
 .post-card--row .cover-photo { position: absolute; inset: 0; }
-/* Keep each picture's subject in view when the frame crops it (x% y%: 0% = left/top, 100% = right/bottom) */
-.post-card--row .cover-photo[src*="blockchain-support-checklist"] { object-position: 82% 50%; }
-.post-card--row .cover-photo[src*="stuck-transactions"] { object-position: 40% 50%; }
 .post-card--row .post-card-body { justify-content: center; align-items: flex-start; padding: 1.25rem 1.5rem; }
 .post-card--row .post-title { font-size: 1.2rem; }
 .post-card--row .read-more { margin-top: 0.25rem; padding-top: 0; }
