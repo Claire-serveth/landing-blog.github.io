@@ -6,40 +6,40 @@
 		<meta name="description" content="Discover why human customer support remains essential in crypto despite automation. Learn how Web3 projects can combine AI tools with expert support." />
 		<meta name="author" content="Serv.eth" />
 		<meta property="og:type" content="article" />
-		<meta property="og:title" content="Why Human Support Still Matters in Crypto | Serv.eth Blog" />
+		<meta property="og:title" content="Why Human Support Still Matters in Crypto | Serv.eth" />
 		<meta property="og:description" content="Discover why human customer support remains essential in crypto despite automation. Learn how Web3 projects can combine AI tools with expert support." />
-		<meta property="og:image" content="https://claire-serveth.github.io/test-blog/img/blog/discord-unanswered-hero.jpg" />
+		<meta property="og:image" content="https://serveth.support/img/blog/human-support-matters.png" />
 		<meta name="twitter:card" content="summary_large_image" />
 
-		<link rel="icon" href="https://claire-serveth.github.io/test-blog/img/favicon.png" type="image/png">
-		<link rel="stylesheet" href="https://claire-serveth.github.io/test-blog/styles.css" />
-		<link rel="stylesheet" href="https://claire-serveth.github.io/test-blog/blog/blog.css" />
+		<link rel="icon" href="../img/favicon.png" type="image/png">
+		<link rel="stylesheet" href="../styles.css" />
+		<link rel="stylesheet" href="blog.css" />
 
-		<title>Why Human Support Still Matters in Crypto | Serv.eth Blog</title>
+		<title>Why Human Support Still Matters in Crypto | Serv.eth</title>
 	</head>
 	<body>
 		<header class="blog-hero">
 			<nav class="nav" aria-label="Primary navigation">
-				<a href="https://claire-serveth.github.io/test-blog/" aria-label="Serv.eth home">
-					<img class="nav-logo" src="https://claire-serveth.github.io/test-blog/img/logo.svg" alt="Serv.eth" />
+				<a href="../" aria-label="Serv.eth home">
+					<img class="nav-logo" src="../img/logo.svg" alt="Serv.eth" />
 				</a>
-				
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 				<div class="nav-links" id="primary-menu">
-					<a class="nav-link" href="https://claire-serveth.github.io/test-blog/#service">Our service</a>
-					<a class="nav-link" href="https://claire-serveth.github.io/test-blog/#about">About us</a>
-					<a class="nav-link" href="https://claire-serveth.github.io/test-blog/#testimonials">Testimonials</a>
-					<a class="nav-link" href="https://claire-serveth.github.io/test-blog/#pricing">Pricing</a>
-					<a class="nav-link is-active" href="https://claire-serveth.github.io/test-blog/blog/" aria-current="page">Blog</a>
+					<a class="nav-link" href="../#service">Our service</a>
+					<a class="nav-link" href="../#about">About us</a>
+					<a class="nav-link" href="../#testimonials">Testimonials</a>
+					<a class="nav-link" href="../#pricing">Pricing</a>
+					<a class="nav-link is-active" href="./" aria-current="page">Blog</a>
 				</div>
-				<a class="outline-button" href="https://claire-serveth.github.io/test-blog/#contact">
+				<a class="outline-button" href="../#contact">
 					Let’s talk
 					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 				</a>
 			</nav>
 			<div class="blog-hero-inner article-header">
-				<a class="back-link" href="https://claire-serveth.github.io/test-blog/blog/">
+				<a class="back-link" href="./">
 					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-					Back to blog
+					All articles
 				</a>
 				<p class="post-meta"><span class="post-category">Insights</span><span>·</span><time datetime="2026-10-12">Oct 12, 2026</time><span>·</span><span>6 min read</span></p>
 				<h1 class="hero-title">Why <strong>human support still matters</strong> in an increasingly automated crypto industry</h1>
@@ -168,8 +168,23 @@
 		</main>
 
 		<footer class="footer">
-			<img src="https://claire-serveth.github.io/test-blog/img/logo.svg" alt="Serv.eth" />
+			<img src="../img/logo.svg" alt="Serv.eth" />
 			<p>Ethereum support, around the clock.</p>
 		</footer>
+
+		<script>
+			(() => {
+				const nav = document.querySelector('.nav');
+				const toggle = nav.querySelector('.nav-toggle');
+				const setOpen = (open) => {
+					nav.classList.toggle('is-open', open);
+					toggle.setAttribute('aria-expanded', String(open));
+					toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				};
+				toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+				nav.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+				document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+			})();
+		</script>
 	</body>
 </html>
