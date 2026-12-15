@@ -591,8 +591,11 @@
 
 /* Side-by-side cards (image left, title right) */
 .post-card--row { flex-direction: row; }
-.post-card--row .post-cover { position: relative; flex: 0 0 44%; aspect-ratio: 16 / 10; min-height: 0; }
+.post-card--row .post-cover { position: relative; flex: 0 0 50%; aspect-ratio: 11 / 10; min-height: 0; }
 .post-card--row .cover-photo { position: absolute; inset: 0; }
+/* Keep each picture's subject in view when the frame crops it (x% y%: 0% = left/top, 100% = right/bottom) */
+.post-card--row .cover-photo[src*="blockchain-support-checklist"] { object-position: 82% 50%; }
+.post-card--row .cover-photo[src*="stuck-transactions"] { object-position: 40% 50%; }
 .post-card--row .post-card-body { justify-content: center; align-items: flex-start; padding: 1.25rem 1.5rem; }
 .post-card--row .post-title { font-size: 1.2rem; }
 .post-card--row .read-more { margin-top: 0.25rem; padding-top: 0; }
