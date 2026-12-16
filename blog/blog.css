@@ -1,7 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap");
+
 /* Blog — builds on styles.css tokens */
 :root {
 	/* Darker teal for small text on light backgrounds (--primary is too light for AA contrast) */
 	--primary-text: oklch(0.5 0.09 190);
+	--font-serif: "Merriweather", Georgia, "Times New Roman", serif;
 }
 
 .blog-hero {
@@ -189,7 +192,8 @@
 	margin: 0 auto;
 	max-width: 46rem;
 	padding: 4rem 1.25rem 5rem;
-	font-size: 1.075rem;
+	font-family: var(--font-serif);
+	font-size: 1rem;
 	line-height: 1.85;
 }
 .article > * + * { margin-top: 1.5rem; }
@@ -668,3 +672,14 @@ button.collection-link { padding: 0; border: 0; background: none; font-family: i
 	.blog-filters::-webkit-scrollbar { display: none; }
 	.blog-tag { flex: none; min-height: 44px; scroll-snap-align: start; }
 }
+
+/* Article text is set in Merriweather; headings and interface elements keep the site font */
+.article h2,
+.article h3,
+.article h4,
+.article ol > li::before,
+.article code,
+.article pre,
+.article .article-cta-mid,
+.article .stat-chart,
+.article .compare-table { font-family: var(--font-sans); }
